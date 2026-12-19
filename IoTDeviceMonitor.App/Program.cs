@@ -1,18 +1,31 @@
-﻿using IoTDeviceMonitor.App.Models;
+﻿using IoTDeviceMonitor.App.Exceptions;
+using IoTDeviceMonitor.App.Interfaces;
+using IoTDeviceMonitor.App.Models;
+using IoTDeviceMonitor.App.Services;
 
-List<Device> devices = new()
-{
-    new Router(1, "Core Router", "192.168.1.1", DeviceStatus.Online, 24),
-    new Sensor(2, "Lobby Temp", "192.168.1.20", DeviceStatus.Offline, "Temperature"),
-    new Server(3, "File Server", "192.168.1.50", DeviceStatus.Maintenance, "Ubuntu 24.04")
-};
+string logPath = Path.Combine(AppContext.BaseDirectory, "data", "log.txt");
+IAppLogger logger = new FileLogger(logPath);
 
-foreach (Device d in devices)
+logger.Info("Application started.");
+
+try
 {
-    Console.WriteLine(d);   // polymorphism: each type prints its own details
+    Device bad = new Router(1, "Bad Router", "999.1.1.1", DeviceStatus.Online, 8);
+}
+catch (ArgumentException ex)
+{
+    logger.Error($"Invalid device rejected: {ex.Message}");
+    Console.WriteLine($"Caught: {ex.Message}");
 }
 
-devices[1].ChangeStatus(DeviceStatus.Online);
-Console.WriteLine();
-Console.WriteLine("After status change:");
-Console.WriteLine(devices[1]);
+try
+{
+    throw new DuplicateDeviceException("A device with ID 1 already exists.");
+}
+catch (DuplicateDeviceException ex)
+{
+    logger.Warning(ex.Message);
+    Console.WriteLine($"Caught: {ex.Message}");
+}
+
+Console.WriteLine($"Log file written to: {logPath}");

@@ -11,7 +11,6 @@
     <Folder Include="Algorithms\" />
     <Folder Include="UI\" />
     <Folder Include="Patterns\" />
-    <Folder Include="Services\" />
   </ItemGroup>
 
 </Project>
