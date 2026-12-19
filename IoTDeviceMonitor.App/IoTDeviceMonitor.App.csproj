@@ -9,7 +9,6 @@
 
   <ItemGroup>
     <Folder Include="Algorithms\" />
-    <Folder Include="Exceptions\" />
     <Folder Include="UI\" />
     <Folder Include="Patterns\" />
     <Folder Include="Services\" />
