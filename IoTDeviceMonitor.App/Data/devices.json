@@ -1,0 +1,29 @@
+[
+  {
+    "deviceType": "router",
+    "PortCount": 24,
+    "Id": 1,
+    "Name": "Core Router",
+    "IpAddress": "192.168.1.1",
+    "Status": "Online",
+    "LastUpdated": "2026-12-20T16:48:26.1944575+05:45"
+  },
+  {
+    "deviceType": "sensor",
+    "MeasurementType": "Temperature",
+    "Id": 2,
+    "Name": "Lobby Temp",
+    "IpAddress": "192.168.1.20",
+    "Status": "Offline",
+    "LastUpdated": "2026-12-20T16:48:26.2110082+05:45"
+  },
+  {
+    "deviceType": "server",
+    "OperatingSystem": "Ubuntu 24.04",
+    "Id": 3,
+    "Name": "File Server",
+    "IpAddress": "192.168.1.50",
+    "Status": "Maintenance",
+    "LastUpdated": "2026-12-20T16:48:26.2113879+05:45"
+  }
+]

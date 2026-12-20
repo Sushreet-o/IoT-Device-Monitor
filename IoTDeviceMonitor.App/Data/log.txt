@@ -1,0 +1,4 @@
+2026-12-20 16:48:26 [WARN ] Data file not found at 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\does_not_exist.json'. Starting with an empty device list.
+2026-12-20 16:48:26 [INFO ] Saved 3 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-20 16:48:26 [INFO ] Loaded 3 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-20 16:48:26 [ERROR] Data file is malformed: 'this is not valid json {{{' is an invalid JSON literal. Expected the literal 'true'. Path: $ | LineNumber: 0 | BytePositionInLine: 1.
