@@ -1,64 +1,54 @@
-﻿using IoTDeviceMonitor.App.Interfaces;
+﻿using IoTDeviceMonitor.App.Algorithms;
+using IoTDeviceMonitor.App.Interfaces;
 using IoTDeviceMonitor.App.Models;
 using IoTDeviceMonitor.App.Services;
 
 string dataFolder = DataPaths.GetDataFolder();
 IAppLogger logger = new FileLogger(Path.Combine(dataFolder, "log.txt"));
 
-// Use a separate test file so we don't touch devices.json
-string testFile = Path.Combine(dataFolder, "service_test.json");
+string testFile = Path.Combine(dataFolder, "search_test.json");
 if (File.Exists(testFile)) File.Delete(testFile);
 
 DeviceService service = new(new JsonDeviceRepository(testFile, logger), logger);
 service.LoadFromStorage();
 
-Console.WriteLine("--- Adding devices ---");
-service.AddDevice(new Router(1, "Core Router", "192.168.1.1", DeviceStatus.Online, 24));
-service.AddDevice(new Sensor(2, "Lobby Temp", "192.168.1.20", DeviceStatus.Offline, "Temperature"));
-service.AddDevice(new Server(3, "File Server", "192.168.1.50", DeviceStatus.Maintenance, "Ubuntu 24.04"));
-PrintAll(service);
+// Add devices in REVERSE order to prove the service keeps the list sorted by ID
+for (int i = 20; i >= 1; i--)
+{
+    DeviceStatus status = i % 3 == 0 ? DeviceStatus.Offline : DeviceStatus.Online;
+    service.AddDevice(new Sensor(i, $"Sensor {i:00}", $"10.0.0.{i}", status, "Temperature"));
+}
+service.AddDevice(new Router(21, "Core Router", "192.168.1.1", DeviceStatus.Online, 24));
+service.AddDevice(new Server(22, "File Server", "192.168.1.50", DeviceStatus.Maintenance, "Ubuntu 24.04"));
+
+Console.WriteLine($"Total devices: {service.Devices.Count}");
+Console.WriteLine($"First three IDs (must be 1, 2, 3): {service.Devices[0].Id}, {service.Devices[1].Id}, {service.Devices[2].Id}");
 
 Console.WriteLine();
-Console.WriteLine("--- Error cases (each should be rejected) ---");
-Try("Duplicate ID", () => service.AddDevice(new Router(1, "Another", "10.0.0.1", DeviceStatus.Online, 8)));
-Try("Duplicate IP", () => service.AddDevice(new Sensor(9, "Clone", "192.168.1.1", DeviceStatus.Online, "Humidity")));
-Try("Invalid IP", () => service.AddDevice(new Sensor(10, "Bad", "300.1.1.1", DeviceStatus.Online, "Humidity")));
-Try("Unknown ID", () => service.UpdateDeviceStatus(99, DeviceStatus.Online));
+Console.WriteLine("--- Linear vs binary search by ID ---");
+ShowIdSearch(service, 17);
+ShowIdSearch(service, 1);
+ShowIdSearch(service, 99);
 
 Console.WriteLine();
-Console.WriteLine("--- Update and remove ---");
-service.UpdateDeviceStatus(2, DeviceStatus.Online);
-service.UpdateDeviceDetails(3, "Main File Server", "192.168.1.55");
-service.RemoveDevice(1);
-PrintAll(service);
+Console.WriteLine("--- Text searches ---");
+Console.WriteLine($"Name contains 'core': {service.SearchByName("core").Count} result(s)");
+foreach (Device d in service.SearchByName("core")) Console.WriteLine("  " + d);
+Console.WriteLine($"IP contains '10.0.0.1': {service.SearchByIp("10.0.0.1").Count} result(s)");
+Console.WriteLine($"Name contains 'zzz': {service.SearchByName("zzz").Count} result(s)");
 
 Console.WriteLine();
-Console.WriteLine("--- Simulated restart: new service loads the saved file ---");
-DeviceService restarted = new(new JsonDeviceRepository(testFile, logger), logger);
-restarted.LoadFromStorage();
-PrintAll(restarted);
-Console.WriteLine($"Next free ID: {restarted.GetNextId()}");
+Console.WriteLine("--- Filter by status ---");
+Console.WriteLine($"Offline: {service.FilterByStatus(DeviceStatus.Offline).Count}");
+Console.WriteLine($"Maintenance: {service.FilterByStatus(DeviceStatus.Maintenance).Count}");
 
 File.Delete(testFile);
 
-// ---------- helpers ----------
-static void PrintAll(DeviceService s)
+static void ShowIdSearch(DeviceService s, int id)
 {
-    foreach (Device d in s.Devices)
-    {
-        Console.WriteLine(d);
-    }
-}
+    Device? linear = SearchAlgorithms.LinearSearchById(s.Devices, id, out int linearSteps);
+    Device? binary = SearchAlgorithms.BinarySearchById(s.Devices, id, out int binarySteps);
 
-static void Try(string label, Action action)
-{
-    try
-    {
-        action();
-        Console.WriteLine($"{label}: NOT rejected (unexpected!)");
-    }
-    catch (Exception ex)
-    {
-        Console.WriteLine($"{label}: rejected -> {ex.GetType().Name}: {ex.Message}");
-    }
+    string result = linear != null ? $"found '{linear.Name}'" : "not found";
+    Console.WriteLine($"ID {id,2}: {result,-20} | linear: {linearSteps,2} comparisons | binary: {binarySteps,2} comparisons");
 }

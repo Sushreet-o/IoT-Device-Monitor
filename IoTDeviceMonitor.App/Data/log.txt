@@ -40,3 +40,55 @@
 2026-12-21 15:26:20 [INFO ] Saved 2 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\service_test.json'.
 2026-12-21 15:26:20 [INFO ] Loaded 2 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\service_test.json'.
 2026-12-21 15:26:20 [INFO ] Device service started with 2 device(s).
+2026-12-22 20:58:02 [WARN ] Data file not found at 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'. Starting with an empty device list.
+2026-12-22 20:58:02 [INFO ] Device service started with 0 device(s).
+2026-12-22 20:58:02 [INFO ] Device added: ID 20, Sensor 'Sensor 20' (10.0.0.20).
+2026-12-22 20:58:03 [INFO ] Saved 1 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 19, Sensor 'Sensor 19' (10.0.0.19).
+2026-12-22 20:58:03 [INFO ] Saved 2 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 18, Sensor 'Sensor 18' (10.0.0.18).
+2026-12-22 20:58:03 [INFO ] Saved 3 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 17, Sensor 'Sensor 17' (10.0.0.17).
+2026-12-22 20:58:03 [INFO ] Saved 4 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 16, Sensor 'Sensor 16' (10.0.0.16).
+2026-12-22 20:58:03 [INFO ] Saved 5 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 15, Sensor 'Sensor 15' (10.0.0.15).
+2026-12-22 20:58:03 [INFO ] Saved 6 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 14, Sensor 'Sensor 14' (10.0.0.14).
+2026-12-22 20:58:03 [INFO ] Saved 7 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 13, Sensor 'Sensor 13' (10.0.0.13).
+2026-12-22 20:58:03 [INFO ] Saved 8 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 12, Sensor 'Sensor 12' (10.0.0.12).
+2026-12-22 20:58:03 [INFO ] Saved 9 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 11, Sensor 'Sensor 11' (10.0.0.11).
+2026-12-22 20:58:03 [INFO ] Saved 10 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 10, Sensor 'Sensor 10' (10.0.0.10).
+2026-12-22 20:58:03 [INFO ] Saved 11 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 9, Sensor 'Sensor 09' (10.0.0.9).
+2026-12-22 20:58:03 [INFO ] Saved 12 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 8, Sensor 'Sensor 08' (10.0.0.8).
+2026-12-22 20:58:03 [INFO ] Saved 13 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 7, Sensor 'Sensor 07' (10.0.0.7).
+2026-12-22 20:58:03 [INFO ] Saved 14 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 6, Sensor 'Sensor 06' (10.0.0.6).
+2026-12-22 20:58:03 [INFO ] Saved 15 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 5, Sensor 'Sensor 05' (10.0.0.5).
+2026-12-22 20:58:03 [INFO ] Saved 16 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 4, Sensor 'Sensor 04' (10.0.0.4).
+2026-12-22 20:58:03 [INFO ] Saved 17 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 3, Sensor 'Sensor 03' (10.0.0.3).
+2026-12-22 20:58:03 [INFO ] Saved 18 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 2, Sensor 'Sensor 02' (10.0.0.2).
+2026-12-22 20:58:03 [INFO ] Saved 19 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 1, Sensor 'Sensor 01' (10.0.0.1).
+2026-12-22 20:58:03 [INFO ] Saved 20 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 21, Router 'Core Router' (192.168.1.1).
+2026-12-22 20:58:03 [INFO ] Saved 21 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Device added: ID 22, Server 'File Server' (192.168.1.50).
+2026-12-22 20:58:03 [INFO ] Saved 22 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\search_test.json'.
+2026-12-22 20:58:03 [INFO ] Search by name 'core': 1 result(s).
+2026-12-22 20:58:03 [INFO ] Search by name 'core': 1 result(s).
+2026-12-22 20:58:03 [INFO ] Search by IP '10.0.0.1': 11 result(s).
+2026-12-22 20:58:03 [INFO ] Search by name 'zzz': 0 result(s).
+2026-12-22 20:58:03 [INFO ] Filter by status Offline: 6 result(s).
+2026-12-22 20:58:03 [INFO ] Filter by status Maintenance: 1 result(s).
