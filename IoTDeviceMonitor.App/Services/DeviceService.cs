@@ -1,13 +1,15 @@
-﻿using IoTDeviceMonitor.App.Exceptions;
+﻿using IoTDeviceMonitor.App.Algorithms;
+using IoTDeviceMonitor.App.Exceptions;
 using IoTDeviceMonitor.App.Interfaces;
 using IoTDeviceMonitor.App.Models;
 
 namespace IoTDeviceMonitor.App.Services;
 
 /// <summary>
-/// Business logic for managing devices: add, remove, update and look up.
+/// Business logic for managing devices: add, remove, update, search and look up.
 /// Depends only on interfaces, so storage and logging can be swapped or mocked.
 /// Every change is logged and saved immediately so no progress is lost.
+/// The internal list is always kept sorted by ID so binary search can be used.
 /// </summary>
 public class DeviceService
 {
@@ -21,7 +23,7 @@ public class DeviceService
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
-    /// <summary>Read-only view of all devices (callers cannot modify the internal list).</summary>
+    /// <summary>Read-only view of all devices, sorted by ID.</summary>
     public IReadOnlyList<Device> Devices => _devices.AsReadOnly();
 
     /// <summary>Loads devices from storage into memory. Call once at startup.</summary>
@@ -31,6 +33,7 @@ public class DeviceService
 
         _devices.Clear();
         _devices.AddRange(loaded);
+        SortById();
 
         _logger.Info($"Device service started with {_devices.Count} device(s).");
     }
@@ -59,23 +62,47 @@ public class DeviceService
         }
 
         _devices.Add(device);
+        SortById();
+
         _logger.Info($"Device added: ID {device.Id}, {device.GetTypeLabel()} '{device.Name}' ({device.IpAddress}).");
         SaveChanges();
     }
 
-    /// <summary>Finds a device by ID or throws DeviceNotFoundException.</summary>
+    /// <summary>Finds a device by ID using binary search, or throws DeviceNotFoundException.</summary>
     public Device GetById(int id)
     {
-        // Simple loop for now; in Step 6 this will use our own search algorithm.
-        foreach (Device device in _devices)
+        Device? found = SearchAlgorithms.BinarySearchById(_devices, id, out _);
+
+        if (found == null)
         {
-            if (device.Id == id)
-            {
-                return device;
-            }
+            throw new DeviceNotFoundException(id);
         }
 
-        throw new DeviceNotFoundException(id);
+        return found;
+    }
+
+    /// <summary>Partial, case-insensitive search by device name.</summary>
+    public List<Device> SearchByName(string term)
+    {
+        List<Device> results = SearchAlgorithms.LinearSearchByText(_devices, term, d => d.Name);
+        _logger.Info($"Search by name '{term}': {results.Count} result(s).");
+        return results;
+    }
+
+    /// <summary>Partial search by IP address.</summary>
+    public List<Device> SearchByIp(string term)
+    {
+        List<Device> results = SearchAlgorithms.LinearSearchByText(_devices, term, d => d.IpAddress);
+        _logger.Info($"Search by IP '{term}': {results.Count} result(s).");
+        return results;
+    }
+
+    /// <summary>Returns all devices with the given status.</summary>
+    public List<Device> FilterByStatus(DeviceStatus status)
+    {
+        List<Device> results = SearchAlgorithms.LinearFilterByStatus(_devices, status);
+        _logger.Info($"Filter by status {status}: {results.Count} result(s).");
+        return results;
     }
 
     /// <summary>Changes a device's status (Online, Offline, Maintenance).</summary>
@@ -131,6 +158,12 @@ public class DeviceService
             _logger.Warning($"{action} failed: no device with ID {id}.");
             throw;
         }
+    }
+
+    /// <summary>Keeps the internal list ordered by ID (required for binary search).</summary>
+    private void SortById()
+    {
+        _devices.Sort((a, b) => a.Id.CompareTo(b.Id));
     }
 
     private static bool SameIp(string a, string b)
