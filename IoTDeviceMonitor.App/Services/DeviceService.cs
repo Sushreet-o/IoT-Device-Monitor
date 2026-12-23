@@ -105,6 +105,17 @@ public class DeviceService
         return results;
     }
 
+    /// <summary>
+    /// Returns a sorted copy of the devices using our manual insertion sort.
+    /// The internal list (kept sorted by ID) is not changed.
+    /// </summary>
+    public List<Device> GetSorted(Comparison<Device> comparison)
+    {
+        List<Device> sorted = SortAlgorithms.InsertionSort(_devices, comparison, out int comparisons);
+        _logger.Info($"Devices sorted: {sorted.Count} item(s), {comparisons} comparison(s).");
+        return sorted;
+    }
+
     /// <summary>Changes a device's status (Online, Offline, Maintenance).</summary>
     public void UpdateDeviceStatus(int id, DeviceStatus newStatus)
     {
