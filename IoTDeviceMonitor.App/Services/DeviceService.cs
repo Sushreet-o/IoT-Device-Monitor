@@ -116,6 +116,15 @@ public class DeviceService
         return sorted;
     }
 
+    /// <summary>Returns a sorted copy using the chosen sort strategy (Strategy pattern).</summary>
+    public List<Device> GetSorted(ISortStrategy strategy)
+    {
+        ArgumentNullException.ThrowIfNull(strategy);
+
+        _logger.Info($"Sorting devices by {strategy.Name}.");
+        return GetSorted(strategy.Compare);
+    }
+
     /// <summary>Changes a device's status (Online, Offline, Maintenance).</summary>
     public void UpdateDeviceStatus(int id, DeviceStatus newStatus)
     {
