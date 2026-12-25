@@ -10,12 +10,14 @@ namespace IoTDeviceMonitor.App.Services;
 /// Depends only on interfaces, so storage and logging can be swapped or mocked.
 /// Every change is logged and saved immediately so no progress is lost.
 /// The internal list is always kept sorted by ID so binary search can be used.
+/// Acts as the SUBJECT in the Observer pattern: observers are told about status changes.
 /// </summary>
 public class DeviceService
 {
     private readonly IDeviceRepository _repository;
     private readonly IAppLogger _logger;
     private readonly List<Device> _devices = new();
+    private readonly List<IDeviceObserver> _observers = new();
 
     public DeviceService(IDeviceRepository repository, IAppLogger logger)
     {
@@ -25,6 +27,44 @@ public class DeviceService
 
     /// <summary>Read-only view of all devices, sorted by ID.</summary>
     public IReadOnlyList<Device> Devices => _devices.AsReadOnly();
+
+    // ---------- Observer pattern ----------
+
+    /// <summary>Registers an observer to be told about status changes.</summary>
+    public void Attach(IDeviceObserver observer)
+    {
+        ArgumentNullException.ThrowIfNull(observer);
+
+        if (!_observers.Contains(observer))
+        {
+            _observers.Add(observer);
+        }
+    }
+
+    /// <summary>Stops an observer from receiving further notifications.</summary>
+    public void Detach(IDeviceObserver observer)
+    {
+        _observers.Remove(observer);
+    }
+
+    private void NotifyStatusChanged(Device device, DeviceStatus oldStatus, DeviceStatus newStatus)
+    {
+        // Iterate over a copy so observers may attach/detach during a notification.
+        foreach (IDeviceObserver observer in _observers.ToList())
+        {
+            try
+            {
+                observer.OnDeviceStatusChanged(device, oldStatus, newStatus);
+            }
+            catch (Exception ex)
+            {
+                // A faulty observer must never break the service or stop the others.
+                _logger.Error($"Observer {observer.GetType().Name} failed: {ex.Message}");
+            }
+        }
+    }
+
+    // ---------- Loading and adding ----------
 
     /// <summary>Loads devices from storage into memory. Call once at startup.</summary>
     public void LoadFromStorage()
@@ -68,6 +108,8 @@ public class DeviceService
         SaveChanges();
     }
 
+    // ---------- Searching ----------
+
     /// <summary>Finds a device by ID using binary search, or throws DeviceNotFoundException.</summary>
     public Device GetById(int id)
     {
@@ -105,6 +147,8 @@ public class DeviceService
         return results;
     }
 
+    // ---------- Sorting ----------
+
     /// <summary>
     /// Returns a sorted copy of the devices using our manual insertion sort.
     /// The internal list (kept sorted by ID) is not changed.
@@ -125,7 +169,9 @@ public class DeviceService
         return GetSorted(strategy.Compare);
     }
 
-    /// <summary>Changes a device's status (Online, Offline, Maintenance).</summary>
+    // ---------- Updating and removing ----------
+
+    /// <summary>Changes a device's status and notifies observers if it actually changed.</summary>
     public void UpdateDeviceStatus(int id, DeviceStatus newStatus)
     {
         Device device = GetByIdLogged(id, "Status update");
@@ -135,6 +181,11 @@ public class DeviceService
 
         _logger.Info($"Status changed: ID {id} '{device.Name}' {oldStatus} -> {newStatus}.");
         SaveChanges();
+
+        if (oldStatus != newStatus)
+        {
+            NotifyStatusChanged(device, oldStatus, newStatus);
+        }
     }
 
     /// <summary>Changes a device's name and IP address. The new IP must not belong to another device.</summary>
