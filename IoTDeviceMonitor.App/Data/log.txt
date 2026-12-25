@@ -140,3 +140,24 @@
 2026-12-24 18:15:15 [INFO ] Devices sorted: 5 item(s), 6 comparison(s).
 2026-12-24 18:15:15 [INFO ] Sorting devices by Last updated (newest first).
 2026-12-24 18:15:15 [INFO ] Devices sorted: 5 item(s), 9 comparison(s).
+2026-12-25 21:31:45 [WARN ] Data file not found at 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\observer_test.json'. Starting with an empty device list.
+2026-12-25 21:31:45 [INFO ] Device service started with 0 device(s).
+2026-12-25 21:31:46 [INFO ] Device added: ID 1, Router 'Core Router' (192.168.1.1).
+2026-12-25 21:31:46 [INFO ] Saved 1 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\observer_test.json'.
+2026-12-25 21:31:46 [INFO ] Device added: ID 2, Sensor 'Lobby Temp' (192.168.1.9).
+2026-12-25 21:31:46 [INFO ] Saved 2 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\observer_test.json'.
+2026-12-25 21:31:46 [INFO ] Device added: ID 3, Server 'File Server' (192.168.1.100).
+2026-12-25 21:31:46 [INFO ] Saved 3 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\observer_test.json'.
+2026-12-25 21:31:46 [INFO ] Status changed: ID 1 'Core Router' Online -> Offline.
+2026-12-25 21:31:46 [INFO ] Saved 3 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\observer_test.json'.
+2026-12-25 21:31:46 [INFO ] Status changed: ID 1 'Core Router' Offline -> Online.
+2026-12-25 21:31:46 [INFO ] Saved 3 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\observer_test.json'.
+2026-12-25 21:31:46 [INFO ] Status changed: ID 2 'Lobby Temp' Online -> Maintenance.
+2026-12-25 21:31:46 [INFO ] Saved 3 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\observer_test.json'.
+2026-12-25 21:31:46 [INFO ] Status changed: ID 3 'File Server' Maintenance -> Maintenance.
+2026-12-25 21:31:46 [INFO ] Saved 3 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\observer_test.json'.
+2026-12-25 21:31:46 [INFO ] Status changed: ID 1 'Core Router' Online -> Offline.
+2026-12-25 21:31:46 [INFO ] Saved 3 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\observer_test.json'.
+2026-12-25 21:31:46 [INFO ] Status changed: ID 2 'Lobby Temp' Maintenance -> Online.
+2026-12-25 21:31:46 [INFO ] Saved 3 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\observer_test.json'.
+2026-12-25 21:31:46 [ERROR] Observer FaultyObserver failed: Simulated observer failure.
