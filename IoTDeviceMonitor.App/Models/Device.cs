@@ -1,7 +1,4 @@
-﻿using System.Diagnostics.Metrics;
-using System.Net;
-using System.Net.Sockets;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace IoTDeviceMonitor.App.Models;
 
@@ -82,14 +79,7 @@ public abstract class Device
         if (string.IsNullOrWhiteSpace(ipAddress))
             throw new ArgumentException("IP address cannot be empty.", nameof(ipAddress));
 
-        string trimmed = ipAddress.Trim();
-
-        // Must look like a.b.c.d and parse as an IPv4 address
-        bool valid = trimmed.Split('.').Length == 4
-                     && IPAddress.TryParse(trimmed, out IPAddress? parsed)
-                     && parsed.AddressFamily == AddressFamily.InterNetwork;
-
-        if (!valid)
+        if (!IpAddressRules.IsValidIpv4(ipAddress))
             throw new ArgumentException($"'{ipAddress}' is not a valid IPv4 address.", nameof(ipAddress));
     }
 }
