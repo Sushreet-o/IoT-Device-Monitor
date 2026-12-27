@@ -9,6 +9,7 @@ namespace IoTDeviceMonitor.App.Services;
 /// <summary>
 /// Saves and loads devices as JSON. Handles missing files, empty files,
 /// malformed JSON and file-access problems without crashing the application.
+/// A damaged data file is copied to a backup before anything can overwrite it.
 /// </summary>
 public class JsonDeviceRepository : IDeviceRepository
 {
@@ -60,8 +61,13 @@ public class JsonDeviceRepository : IDeviceRepository
         catch (Exception ex) when (ex is JsonException or ArgumentException or NotSupportedException)
         {
             _logger.Error($"Data file is malformed: {ex.Message}");
-            throw new DataStorageException(
-                "The data file is corrupted or contains invalid device data.", ex);
+
+            string? backupPath = BackupDamagedFile();
+            string message = backupPath == null
+                ? "The data file is corrupted or contains invalid device data."
+                : $"The data file is corrupted or contains invalid device data. A copy was kept as '{Path.GetFileName(backupPath)}'.";
+
+            throw new DataStorageException(message, ex);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -99,6 +105,23 @@ public class JsonDeviceRepository : IDeviceRepository
         {
             _logger.Error($"Could not save data file: {ex.Message}");
             throw new DataStorageException("The data file could not be saved.", ex);
+        }
+    }
+
+    /// <summary>Copies the damaged file next to the original so no data is ever lost.</summary>
+    private string? BackupDamagedFile()
+    {
+        try
+        {
+            string backupPath = $"{_filePath}.damaged-{DateTime.Now:yyyyMMdd-HHmmss}";
+            File.Copy(_filePath, backupPath);
+            _logger.Warning($"Damaged data file copied to '{backupPath}'.");
+            return backupPath;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            _logger.Error($"Could not back up the damaged data file: {ex.Message}");
+            return null;
         }
     }
 }

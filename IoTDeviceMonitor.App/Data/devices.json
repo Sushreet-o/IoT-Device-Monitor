@@ -25,5 +25,14 @@
     "IpAddress": "192.168.1.50",
     "Status": "Maintenance",
     "LastUpdated": "2026-12-20T16:48:26.2113879+05:45"
+  },
+  {
+    "deviceType": "router",
+    "PortCount": 16,
+    "Id": 4,
+    "Name": "Branch Router",
+    "IpAddress": "192.168.1.60",
+    "Status": "Offline",
+    "LastUpdated": "2026-12-26T10:23:58.4313395+05:45"
   }
 ]

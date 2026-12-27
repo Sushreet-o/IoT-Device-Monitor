@@ -161,3 +161,21 @@
 2026-12-25 21:31:46 [INFO ] Status changed: ID 2 'Lobby Temp' Maintenance -> Online.
 2026-12-25 21:31:46 [INFO ] Saved 3 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\observer_test.json'.
 2026-12-25 21:31:46 [ERROR] Observer FaultyObserver failed: Simulated observer failure.
+2026-12-26 10:13:13 [INFO ] Application started.
+2026-12-26 10:13:13 [INFO ] Loaded 3 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-26 10:13:13 [INFO ] Device service started with 3 device(s).
+2026-12-26 10:17:22 [INFO ] Application started.
+2026-12-26 10:17:22 [INFO ] Loaded 3 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-26 10:17:22 [INFO ] Device service started with 3 device(s).
+2026-12-26 10:19:46 [INFO ] Device added: ID 4, Router 'Branch Router' (192.168.1.60).
+2026-12-26 10:19:46 [INFO ] Saved 4 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-26 10:22:26 [INFO ] Search by ID 4: found.
+2026-12-26 10:23:01 [INFO ] Search by name 'router': 2 result(s).
+2026-12-26 10:23:26 [INFO ] Sorting devices by IP address.
+2026-12-26 10:23:26 [INFO ] Devices sorted: 4 item(s), 3 comparison(s).
+2026-12-26 10:23:58 [INFO ] Status changed: ID 4 'Branch Router' Online -> Offline.
+2026-12-26 10:23:58 [INFO ] Saved 4 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-26 10:25:03 [INFO ] Application closed normally.
+2026-12-26 10:25:19 [INFO ] Application started.
+2026-12-26 10:25:19 [INFO ] Loaded 4 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-26 10:25:19 [INFO ] Device service started with 4 device(s).
