@@ -37,7 +37,7 @@ public class MenuController
         while (running)
         {
             ShowMainMenu();
-            int choice = InputReader.ReadInt("Choose an option", 0, 5);
+            int choice = InputReader.ReadInt("Choose an option", 0, 8);
 
             try
             {
@@ -88,8 +88,8 @@ public class MenuController
         catch (DataStorageException ex)
         {
             ConsoleUi.Error(ex.Message);
-            ConsoleUi.Warning("The saved data file could not be loaded.");
-            return InputReader.ReadYesNo("Start with an empty device list? (the damaged file is replaced on the first save)");
+            ConsoleUi.Warning("The saved data could not be loaded.");
+            return InputReader.ReadYesNo("Start with an empty device list? (a new data file is created on the first change)");
         }
     }
 
@@ -111,6 +111,9 @@ public class MenuController
         Console.WriteLine("  3) Search devices");
         Console.WriteLine("  4) Sort devices");
         Console.WriteLine("  5) Update a device's status");
+        Console.WriteLine("  6) Edit a device's name or IP address");
+        Console.WriteLine("  7) Remove a device");
+        Console.WriteLine("  8) Add sample devices (for demonstration)");
         Console.WriteLine("  0) Save and exit");
         Console.WriteLine();
     }
@@ -125,6 +128,9 @@ public class MenuController
             case 3: SearchDevices(); break;
             case 4: SortDevices(); break;
             case 5: UpdateStatus(); break;
+            case 6: EditDetails(); break;
+            case 7: RemoveDevice(); break;
+            case 8: LoadSampleData(); break;
             case 0: return false;
         }
 
@@ -265,7 +271,6 @@ public class MenuController
             return;
         }
 
-        Console.WriteLine();
         int id = InputReader.ReadInt("ID of the device to update", 1, int.MaxValue);
         Device device = _service.GetById(id);
 
@@ -281,6 +286,99 @@ public class MenuController
             ConsoleUi.Success("Status updated and saved.");
         }
 
+        ConsoleUi.Pause();
+    }
+
+    private void EditDetails()
+    {
+        ConsoleUi.Clear();
+        ConsoleUi.Header("Edit a device's name or IP address");
+        ConsoleUi.DeviceTable(_service.Devices);
+
+        if (_service.Devices.Count == 0)
+        {
+            ConsoleUi.Pause();
+            return;
+        }
+
+        int id = InputReader.ReadInt("ID of the device to edit", 1, int.MaxValue);
+        Device device = _service.GetById(id);
+
+        Console.WriteLine();
+        string newName = InputReader.ReadStringOrKeep("New name", device.Name);
+        string newIp = ReadIpForEdit(device);
+
+        Console.WriteLine();
+        if (newName == device.Name && newIp == device.IpAddress)
+        {
+            ConsoleUi.Info("No changes were made.");
+        }
+        else
+        {
+            _service.UpdateDeviceDetails(id, newName, newIp);
+            ConsoleUi.Success("Device updated and saved.");
+            ConsoleUi.DeviceTable(new List<Device> { device });
+        }
+
+        ConsoleUi.Pause();
+    }
+
+    private void RemoveDevice()
+    {
+        ConsoleUi.Clear();
+        ConsoleUi.Header("Remove a device");
+        ConsoleUi.DeviceTable(_service.Devices);
+
+        if (_service.Devices.Count == 0)
+        {
+            ConsoleUi.Pause();
+            return;
+        }
+
+        int id = InputReader.ReadInt("ID of the device to remove", 1, int.MaxValue);
+        Device device = _service.GetById(id);
+
+        Console.WriteLine();
+        bool confirmed = InputReader.ReadYesNo($"Delete '{device.Name}' ({device.IpAddress})? This cannot be undone");
+
+        if (confirmed)
+        {
+            _service.RemoveDevice(id);
+            ConsoleUi.Success($"Device {id} removed and saved.");
+        }
+        else
+        {
+            ConsoleUi.Info("Cancelled. Nothing was deleted.");
+        }
+
+        ConsoleUi.Pause();
+    }
+
+    private void LoadSampleData()
+    {
+        ConsoleUi.Clear();
+        ConsoleUi.Header("Add sample devices (for demonstration)");
+        ConsoleUi.Info("Adds realistic test devices so searching and sorting can be shown on a larger list.");
+        Console.WriteLine();
+
+        int count = InputReader.ReadInt("How many sample devices (1-100, Enter for 15)", 1, 100, 15);
+
+        if (!InputReader.ReadYesNo($"Add {count} sample device(s)?"))
+        {
+            ConsoleUi.Info("Cancelled. Nothing was added.");
+            ConsoleUi.Pause();
+            return;
+        }
+
+        HashSet<string> usedIps = new(_service.Devices.Select(d => d.IpAddress), StringComparer.OrdinalIgnoreCase);
+        List<Device> samples = SampleDataGenerator.Create(count, _service.GetNextId(), usedIps);
+
+        foreach (Device sample in samples)
+        {
+            _service.AddDevice(sample);
+        }
+
+        ConsoleUi.Success($"{samples.Count} sample device(s) added and saved.");
         ConsoleUi.Pause();
     }
 
@@ -309,6 +407,26 @@ public class MenuController
             string ip = InputReader.ReadIpAddress("IP address (e.g. 192.168.1.10)");
 
             if (_service.Devices.Any(d => string.Equals(d.IpAddress, ip, StringComparison.OrdinalIgnoreCase)))
+            {
+                ConsoleUi.Error($"IP address {ip} is already used by another device.");
+                continue;
+            }
+
+            return ip;
+        }
+    }
+
+    /// <summary>Asks for a new IP for an existing device; it may keep its own, but not take another device's.</summary>
+    private string ReadIpForEdit(Device device)
+    {
+        while (true)
+        {
+            string ip = InputReader.ReadIpAddressOrKeep("New IP address", device.IpAddress);
+
+            bool usedByOther = _service.Devices.Any(d =>
+                d.Id != device.Id && string.Equals(d.IpAddress, ip, StringComparison.OrdinalIgnoreCase));
+
+            if (usedByOther)
             {
                 ConsoleUi.Error($"IP address {ip} is already used by another device.");
                 continue;
