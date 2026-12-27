@@ -77,6 +77,8 @@ public static class ConsoleUi
 
             Console.WriteLine($" {device.GetExtraDetails()}");
         }
+
+        Console.WriteLine();
     }
 
     // ---------- Private helpers ----------

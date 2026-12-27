@@ -80,6 +80,37 @@ public static class InputReader
         return values[choice - 1];
     }
 
+    /// <summary>Asks for text; pressing Enter keeps the current value.</summary>
+    public static string ReadStringOrKeep(string prompt, string current)
+    {
+        Console.Write($"{prompt} (Enter to keep '{current}'): ");
+        string? input = Console.ReadLine();
+
+        return string.IsNullOrWhiteSpace(input) ? current : input.Trim();
+    }
+
+    /// <summary>Asks for an IPv4 address; pressing Enter keeps the current one.</summary>
+    public static string ReadIpAddressOrKeep(string prompt, string current)
+    {
+        while (true)
+        {
+            Console.Write($"{prompt} (Enter to keep '{current}'): ");
+            string? input = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(input))
+            {
+                return current;
+            }
+
+            if (IpAddressRules.IsValidIpv4(input))
+            {
+                return input.Trim();
+            }
+
+            ConsoleUi.Error("That is not a valid IPv4 address. Use the form 192.168.1.10 (each part 0-255).");
+        }
+    }
+
     public static bool ReadYesNo(string prompt)
     {
         while (true)
