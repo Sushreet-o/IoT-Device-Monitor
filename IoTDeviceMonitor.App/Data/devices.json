@@ -28,11 +28,137 @@
   },
   {
     "deviceType": "router",
-    "PortCount": 16,
+    "PortCount": 8,
     "Id": 4,
-    "Name": "Branch Router",
-    "IpAddress": "192.168.1.60",
+    "Name": "Router 04",
+    "IpAddress": "10.10.0.2",
     "Status": "Offline",
-    "LastUpdated": "2026-12-26T10:23:58.4313395+05:45"
+    "LastUpdated": "2026-12-27T19:28:34.3654675+05:45"
+  },
+  {
+    "deviceType": "sensor",
+    "MeasurementType": "Pressure",
+    "Id": 5,
+    "Name": "Sensor 05",
+    "IpAddress": "10.10.0.3",
+    "Status": "Online",
+    "LastUpdated": "2026-12-27T19:28:34.3656407+05:45"
+  },
+  {
+    "deviceType": "server",
+    "OperatingSystem": "Windows Server 2022",
+    "Id": 6,
+    "Name": "Server 06",
+    "IpAddress": "10.10.0.4",
+    "Status": "Online",
+    "LastUpdated": "2026-12-27T19:28:34.3656981+05:45"
+  },
+  {
+    "deviceType": "router",
+    "PortCount": 32,
+    "Id": 7,
+    "Name": "Router 07",
+    "IpAddress": "10.10.0.5",
+    "Status": "Offline",
+    "LastUpdated": "2026-12-27T19:28:34.3657026+05:45"
+  },
+  {
+    "deviceType": "sensor",
+    "MeasurementType": "Motion",
+    "Id": 8,
+    "Name": "Sensor 08",
+    "IpAddress": "10.10.0.6",
+    "Status": "Online",
+    "LastUpdated": "2026-12-27T19:28:34.3657083+05:45"
+  },
+  {
+    "deviceType": "server",
+    "OperatingSystem": "Windows Server 2022",
+    "Id": 9,
+    "Name": "Server 09",
+    "IpAddress": "10.10.0.7",
+    "Status": "Online",
+    "LastUpdated": "2026-12-27T19:28:34.3657096+05:45"
+  },
+  {
+    "deviceType": "router",
+    "PortCount": 16,
+    "Id": 10,
+    "Name": "Router 10",
+    "IpAddress": "10.10.0.8",
+    "Status": "Online",
+    "LastUpdated": "2026-12-27T19:28:34.3657116+05:45"
+  },
+  {
+    "deviceType": "sensor",
+    "MeasurementType": "Humidity",
+    "Id": 11,
+    "Name": "Sensor 11",
+    "IpAddress": "10.10.0.9",
+    "Status": "Online",
+    "LastUpdated": "2026-12-27T19:28:34.3657126+05:45"
+  },
+  {
+    "deviceType": "server",
+    "OperatingSystem": "Ubuntu 24.04",
+    "Id": 12,
+    "Name": "Server 12",
+    "IpAddress": "10.10.0.10",
+    "Status": "Online",
+    "LastUpdated": "2026-12-27T19:28:34.365714+05:45"
+  },
+  {
+    "deviceType": "router",
+    "PortCount": 32,
+    "Id": 13,
+    "Name": "Router 13",
+    "IpAddress": "10.10.0.11",
+    "Status": "Maintenance",
+    "LastUpdated": "2026-12-27T19:28:34.3657151+05:45"
+  },
+  {
+    "deviceType": "sensor",
+    "MeasurementType": "Temperature",
+    "Id": 14,
+    "Name": "Sensor 14",
+    "IpAddress": "10.10.0.12",
+    "Status": "Online",
+    "LastUpdated": "2026-12-27T19:28:34.3657164+05:45"
+  },
+  {
+    "deviceType": "server",
+    "OperatingSystem": "Debian 12",
+    "Id": 15,
+    "Name": "Server 15",
+    "IpAddress": "10.10.0.13",
+    "Status": "Online",
+    "LastUpdated": "2026-12-27T19:28:34.365717+05:45"
+  },
+  {
+    "deviceType": "router",
+    "PortCount": 32,
+    "Id": 16,
+    "Name": "Router 16",
+    "IpAddress": "10.10.0.14",
+    "Status": "Maintenance",
+    "LastUpdated": "2026-12-27T19:28:34.3657176+05:45"
+  },
+  {
+    "deviceType": "sensor",
+    "MeasurementType": "Motion",
+    "Id": 17,
+    "Name": "Sensor 17",
+    "IpAddress": "10.10.0.15",
+    "Status": "Online",
+    "LastUpdated": "2026-12-27T19:28:34.3657197+05:45"
+  },
+  {
+    "deviceType": "server",
+    "OperatingSystem": "Rocky Linux 9",
+    "Id": 18,
+    "Name": "Server 18",
+    "IpAddress": "10.10.0.16",
+    "Status": "Online",
+    "LastUpdated": "2026-12-27T19:28:34.3657206+05:45"
   }
 ]

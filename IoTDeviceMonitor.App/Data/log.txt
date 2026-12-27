@@ -179,3 +179,64 @@
 2026-12-26 10:25:19 [INFO ] Application started.
 2026-12-26 10:25:19 [INFO ] Loaded 4 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
 2026-12-26 10:25:19 [INFO ] Device service started with 4 device(s).
+2026-12-27 19:25:56 [INFO ] Application started.
+2026-12-27 19:25:56 [INFO ] Loaded 4 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:25:56 [INFO ] Device service started with 4 device(s).
+2026-12-27 19:26:34 [INFO ] Details updated: ID 4 is now 'Branch Router' (192.168.1.61).
+2026-12-27 19:26:34 [INFO ] Saved 4 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:27:39 [INFO ] Device removed: ID 4 'Branch Router'.
+2026-12-27 19:27:39 [INFO ] Saved 3 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:28:26 [INFO ] Application started.
+2026-12-27 19:28:26 [INFO ] Loaded 3 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:28:26 [INFO ] Device service started with 3 device(s).
+2026-12-27 19:28:34 [INFO ] Device added: ID 4, Router 'Router 04' (10.10.0.2).
+2026-12-27 19:28:34 [INFO ] Saved 4 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:28:34 [INFO ] Device added: ID 5, Sensor 'Sensor 05' (10.10.0.3).
+2026-12-27 19:28:34 [INFO ] Saved 5 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:28:34 [INFO ] Device added: ID 6, Server 'Server 06' (10.10.0.4).
+2026-12-27 19:28:34 [INFO ] Saved 6 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:28:34 [INFO ] Device added: ID 7, Router 'Router 07' (10.10.0.5).
+2026-12-27 19:28:34 [INFO ] Saved 7 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:28:34 [INFO ] Device added: ID 8, Sensor 'Sensor 08' (10.10.0.6).
+2026-12-27 19:28:34 [INFO ] Saved 8 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:28:34 [INFO ] Device added: ID 9, Server 'Server 09' (10.10.0.7).
+2026-12-27 19:28:34 [INFO ] Saved 9 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:28:34 [INFO ] Device added: ID 10, Router 'Router 10' (10.10.0.8).
+2026-12-27 19:28:34 [INFO ] Saved 10 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:28:34 [INFO ] Device added: ID 11, Sensor 'Sensor 11' (10.10.0.9).
+2026-12-27 19:28:34 [INFO ] Saved 11 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:28:34 [INFO ] Device added: ID 12, Server 'Server 12' (10.10.0.10).
+2026-12-27 19:28:34 [INFO ] Saved 12 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:28:34 [INFO ] Device added: ID 13, Router 'Router 13' (10.10.0.11).
+2026-12-27 19:28:34 [INFO ] Saved 13 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:28:34 [INFO ] Device added: ID 14, Sensor 'Sensor 14' (10.10.0.12).
+2026-12-27 19:28:34 [INFO ] Saved 14 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:28:34 [INFO ] Device added: ID 15, Server 'Server 15' (10.10.0.13).
+2026-12-27 19:28:34 [INFO ] Saved 15 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:28:34 [INFO ] Device added: ID 16, Router 'Router 16' (10.10.0.14).
+2026-12-27 19:28:34 [INFO ] Saved 16 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:28:34 [INFO ] Device added: ID 17, Sensor 'Sensor 17' (10.10.0.15).
+2026-12-27 19:28:34 [INFO ] Saved 17 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:28:34 [INFO ] Device added: ID 18, Server 'Server 18' (10.10.0.16).
+2026-12-27 19:28:34 [INFO ] Saved 18 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:29:37 [INFO ] Search by ID 15: found.
+2026-12-27 19:30:01 [INFO ] Sorting devices by IP address.
+2026-12-27 19:30:01 [INFO ] Devices sorted: 18 item(s), 61 comparison(s).
+2026-12-27 19:30:21 [INFO ] Sorting devices by Status.
+2026-12-27 19:30:21 [INFO ] Devices sorted: 18 item(s), 81 comparison(s).
+2026-12-27 19:30:35 [INFO ] Application closed normally.
+2026-12-27 19:34:19 [INFO ] Application started.
+2026-12-27 19:34:19 [ERROR] Data file is malformed: 'not valid json' is an invalid JSON literal. Expected the literal 'null'. Path: $ | LineNumber: 0 | BytePositionInLine: 1.
+2026-12-27 19:34:19 [WARN ] Damaged data file copied to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json.damaged-20261227-193419'.
+2026-12-27 19:34:57 [INFO ] Application closed (data could not be loaded).
+2026-12-27 19:37:35 [INFO ] Application started.
+2026-12-27 19:37:35 [WARN ] Data file not found at 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'. Starting with an empty device list.
+2026-12-27 19:37:35 [INFO ] Device service started with 0 device(s).
+2026-12-27 19:38:57 [INFO ] Application closed normally.
+2026-12-27 19:42:29 [INFO ] Application started.
+2026-12-27 19:42:29 [WARN ] Data file not found at 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'. Starting with an empty device list.
+2026-12-27 19:42:29 [INFO ] Device service started with 0 device(s).
+2026-12-27 19:44:30 [INFO ] Application started.
+2026-12-27 19:44:30 [INFO ] Loaded 18 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-27 19:44:30 [INFO ] Device service started with 18 device(s).
+2026-12-27 19:44:48 [INFO ] Application closed normally.
