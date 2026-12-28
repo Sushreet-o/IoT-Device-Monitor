@@ -10,6 +10,9 @@ IAppLogger logger = new FileLogger(Path.Combine(dataFolder, "log.txt"));
 IDeviceRepository repository = new JsonDeviceRepository(Path.Combine(dataFolder, "devices.json"), logger);
 
 DeviceService service = new(repository, logger);
-service.Attach(new ConsoleAlertObserver());
 
-new MenuController(service, logger).Run();
+StatusChangeCounter changeCounter = new();
+service.Attach(new ConsoleAlertObserver());
+service.Attach(changeCounter);
+
+new MenuController(service, logger, changeCounter).Run();

@@ -9,17 +9,21 @@ namespace IoTDeviceMonitor.App.UI;
 
 /// <summary>
 /// Runs the interactive main menu. It only handles input and output:
-/// all real work is delegated to DeviceService.
+/// all real work is delegated to DeviceService and the report classes.
 /// </summary>
 public class MenuController
 {
     private readonly DeviceService _service;
     private readonly IAppLogger _logger;
+    private readonly StatusChangeCounter _changeCounter;
+    private readonly TextReportExporter _textExporter = new();
+    private readonly CsvReportExporter _csvExporter = new();
 
-    public MenuController(DeviceService service, IAppLogger logger)
+    public MenuController(DeviceService service, IAppLogger logger, StatusChangeCounter changeCounter)
     {
         _service = service ?? throw new ArgumentNullException(nameof(service));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _changeCounter = changeCounter ?? throw new ArgumentNullException(nameof(changeCounter));
     }
 
     public void Run()
@@ -37,7 +41,7 @@ public class MenuController
         while (running)
         {
             ShowMainMenu();
-            int choice = InputReader.ReadInt("Choose an option", 0, 8);
+            int choice = InputReader.ReadInt("Choose an option", 0, 9);
 
             try
             {
@@ -114,6 +118,7 @@ public class MenuController
         Console.WriteLine("  6) Edit a device's name or IP address");
         Console.WriteLine("  7) Remove a device");
         Console.WriteLine("  8) Add sample devices (for demonstration)");
+        Console.WriteLine("  9) System health report (view and export)");
         Console.WriteLine("  0) Save and exit");
         Console.WriteLine();
     }
@@ -131,6 +136,7 @@ public class MenuController
             case 6: EditDetails(); break;
             case 7: RemoveDevice(); break;
             case 8: LoadSampleData(); break;
+            case 9: ExportReport(); break;
             case 0: return false;
         }
 
@@ -379,6 +385,50 @@ public class MenuController
         }
 
         ConsoleUi.Success($"{samples.Count} sample device(s) added and saved.");
+        ConsoleUi.Pause();
+    }
+
+    /// <summary>Shows the health report on screen and optionally saves it as text and/or CSV.</summary>
+    private void ExportReport()
+    {
+        ConsoleUi.Clear();
+        ConsoleUi.Header("System health report");
+
+        HealthReport report = HealthReportBuilder.Build(_service.Devices, _changeCounter.TotalChanges);
+        _logger.Info($"Health report generated: {report.TotalDevices} device(s), {report.AvailabilityPercent}% online, level {report.Level}.");
+
+        Console.WriteLine(_textExporter.Format(report));
+
+        Console.WriteLine("Save this report to a file?");
+        Console.WriteLine("  1) Text summary (.txt)");
+        Console.WriteLine("  2) CSV data for Excel (.csv)");
+        Console.WriteLine("  3) Both");
+        Console.WriteLine("  0) No, just view it");
+        Console.WriteLine();
+
+        int choice = InputReader.ReadInt("Choose an option", 0, 3);
+
+        List<IReportExporter> selected = choice switch
+        {
+            1 => new List<IReportExporter> { _textExporter },
+            2 => new List<IReportExporter> { _csvExporter },
+            3 => new List<IReportExporter> { _textExporter, _csvExporter },
+            _ => new List<IReportExporter>()
+        };
+
+        string folder = Path.Combine(DataPaths.GetDataFolder(), "Reports");
+        string stamp = ReportFormatting.FileStamp(report.GeneratedAt);
+
+        Console.WriteLine();
+        foreach (IReportExporter exporter in selected)
+        {
+            string path = Path.Combine(folder, $"health-report-{stamp}{exporter.FileExtension}");
+            exporter.Export(report, path);
+
+            _logger.Info($"Health report exported ({exporter.Name}) to '{path}'.");
+            ConsoleUi.Success($"{exporter.Name} saved: {path}");
+        }
+
         ConsoleUi.Pause();
     }
 
