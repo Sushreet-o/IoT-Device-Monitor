@@ -56,7 +56,8 @@ public class TextReportExporter : IReportExporter
         {
             foreach (Device device in report.NeedsAttention)
             {
-                sb.AppendLine($"[{device.Id}] {device.GetTypeLabel(),-7} {device.Name,-18} {device.IpAddress,-15} {device.Status,-12} since {ReportFormatting.Stamp(device.LastUpdated)}");
+                string idText = $"[{device.Id}]";
+                sb.AppendLine($"{idText,-5} {device.GetTypeLabel(),-7} {device.Name,-18} {device.IpAddress,-15} {device.Status,-12} since {ReportFormatting.Stamp(device.LastUpdated)}");
             }
         }
 

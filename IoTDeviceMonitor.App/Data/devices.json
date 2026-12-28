@@ -5,8 +5,8 @@
     "Id": 1,
     "Name": "Core Router",
     "IpAddress": "192.168.1.1",
-    "Status": "Online",
-    "LastUpdated": "2026-12-20T16:48:26.1944575+05:45"
+    "Status": "Offline",
+    "LastUpdated": "2026-12-28T15:26:53.359013+05:45"
   },
   {
     "deviceType": "sensor",

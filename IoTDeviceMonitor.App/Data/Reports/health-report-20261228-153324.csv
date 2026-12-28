@@ -1,0 +1,19 @@
+﻿Id,Type,Name,IpAddress,Status,Details,LastUpdated,NeedsAttention
+1,Router,Core Router,192.168.1.1,Offline,Ports: 24,2026-12-28 15:26:53,Yes
+2,Sensor,Lobby Temp,192.168.1.20,Offline,Measures: Temperature,2026-12-20 16:48:26,Yes
+3,Server,File Server,192.168.1.50,Maintenance,OS: Ubuntu 24.04,2026-12-20 16:48:26,Yes
+4,Router,Router 04,10.10.0.2,Offline,Ports: 8,2026-12-27 19:28:34,Yes
+5,Sensor,Sensor 05,10.10.0.3,Online,Measures: Pressure,2026-12-27 19:28:34,No
+6,Server,Server 06,10.10.0.4,Online,OS: Windows Server 2022,2026-12-27 19:28:34,No
+7,Router,Router 07,10.10.0.5,Offline,Ports: 32,2026-12-27 19:28:34,Yes
+8,Sensor,Sensor 08,10.10.0.6,Online,Measures: Motion,2026-12-27 19:28:34,No
+9,Server,Server 09,10.10.0.7,Online,OS: Windows Server 2022,2026-12-27 19:28:34,No
+10,Router,Router 10,10.10.0.8,Online,Ports: 16,2026-12-27 19:28:34,No
+11,Sensor,Sensor 11,10.10.0.9,Online,Measures: Humidity,2026-12-27 19:28:34,No
+12,Server,Server 12,10.10.0.10,Online,OS: Ubuntu 24.04,2026-12-27 19:28:34,No
+13,Router,Router 13,10.10.0.11,Maintenance,Ports: 32,2026-12-27 19:28:34,Yes
+14,Sensor,Sensor 14,10.10.0.12,Online,Measures: Temperature,2026-12-27 19:28:34,No
+15,Server,Server 15,10.10.0.13,Online,OS: Debian 12,2026-12-27 19:28:34,No
+16,Router,Router 16,10.10.0.14,Maintenance,Ports: 32,2026-12-27 19:28:34,Yes
+17,Sensor,Sensor 17,10.10.0.15,Online,Measures: Motion,2026-12-27 19:28:34,No
+18,Server,Server 18,10.10.0.16,Online,OS: Rocky Linux 9,2026-12-27 19:28:34,No

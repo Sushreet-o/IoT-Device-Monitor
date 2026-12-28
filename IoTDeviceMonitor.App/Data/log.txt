@@ -240,3 +240,21 @@
 2026-12-27 19:44:30 [INFO ] Loaded 18 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
 2026-12-27 19:44:30 [INFO ] Device service started with 18 device(s).
 2026-12-27 19:44:48 [INFO ] Application closed normally.
+2026-12-28 15:20:53 [INFO ] Application started.
+2026-12-28 15:20:53 [INFO ] Loaded 18 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-28 15:20:53 [INFO ] Device service started with 18 device(s).
+2026-12-28 15:21:29 [INFO ] Health report generated: 18 device(s), 66.7% online, level Degraded.
+2026-12-28 15:22:05 [INFO ] Health report exported (Text summary) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\Reports\health-report-20261228-152129.txt'.
+2026-12-28 15:22:05 [INFO ] Health report exported (CSV data) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\Reports\health-report-20261228-152129.csv'.
+2026-12-28 15:26:53 [INFO ] Status changed: ID 1 'Core Router' Online -> Offline.
+2026-12-28 15:26:53 [INFO ] Saved 18 device(s) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-28 15:27:07 [INFO ] Health report generated: 18 device(s), 61.1% online, level Degraded.
+2026-12-28 15:28:34 [INFO ] Health report exported (Text summary) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\Reports\health-report-20261228-152707.txt'.
+2026-12-28 15:28:34 [INFO ] Health report exported (CSV data) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\Reports\health-report-20261228-152707.csv'.
+2026-12-28 15:32:46 [INFO ] Application started.
+2026-12-28 15:32:47 [INFO ] Loaded 18 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-28 15:32:47 [INFO ] Device service started with 18 device(s).
+2026-12-28 15:33:24 [INFO ] Health report generated: 18 device(s), 61.1% online, level Degraded.
+2026-12-28 15:33:59 [INFO ] Health report exported (Text summary) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\Reports\health-report-20261228-153324.txt'.
+2026-12-28 15:33:59 [INFO ] Health report exported (CSV data) to 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\Reports\health-report-20261228-153324.csv'.
+2026-12-28 15:34:12 [INFO ] Application closed normally.
