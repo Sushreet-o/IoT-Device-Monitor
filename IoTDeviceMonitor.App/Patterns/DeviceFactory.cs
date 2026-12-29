@@ -9,10 +9,13 @@ namespace IoTDeviceMonitor.App.Patterns;
 /// </summary>
 public static class DeviceFactory
 {
+    /// <summary>Creates a Router, Sensor or Server depending on the requested kind.</summary>
     /// <param name="extraInfo">
     /// The type-specific value: port count for a Router, measurement type for a
     /// Sensor, operating system for a Server.
     /// </param>
+    /// <exception cref="ArgumentException">Thrown when a value is invalid (for example a bad IP or a non-numeric port count).</exception>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the kind is not recognised.</exception>
     public static Device Create(DeviceKind kind, int id, string name, string ipAddress, DeviceStatus status, string extraInfo)
     {
         return kind switch
@@ -36,6 +39,7 @@ public static class DeviceFactory
         };
     }
 
+    // The menu collects every extra value as text, so the Router's number is converted here.
     private static int ParsePortCount(string text)
     {
         if (!int.TryParse(text?.Trim(), out int ports))
