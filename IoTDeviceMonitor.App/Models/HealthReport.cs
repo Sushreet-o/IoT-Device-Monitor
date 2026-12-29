@@ -20,6 +20,11 @@ public class TypeBreakdown
 }
 
 /// <summary>A snapshot of system health at one moment. Created by HealthReportBuilder.</summary>
+/// <remarks>
+/// The properties are init-only, so a report cannot be changed after it is built.
+/// The on-screen view and both exporters (text and CSV) read the same report,
+/// so their numbers always agree.
+/// </remarks>
 public class HealthReport
 {
     public DateTime GeneratedAt { get; init; }
