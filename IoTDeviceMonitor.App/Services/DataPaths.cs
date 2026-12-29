@@ -7,6 +7,7 @@
 /// </summary>
 public static class DataPaths
 {
+    /// <summary>Returns the full path of the Data folder.</summary>
     public static string GetDataFolder()
     {
         // Walk up from bin\Debug\net10.0 until the folder containing the .csproj is found.
