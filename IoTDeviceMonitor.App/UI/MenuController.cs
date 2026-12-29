@@ -26,6 +26,7 @@ public class MenuController
         _changeCounter = changeCounter ?? throw new ArgumentNullException(nameof(changeCounter));
     }
 
+    /// <summary>Starts the program: loads the saved data, then shows the menu until the user chooses to exit.</summary>
     public void Run()
     {
         Console.Title = "IoT Device Monitor";
@@ -43,6 +44,7 @@ public class MenuController
             ShowMainMenu();
             int choice = InputReader.ReadInt("Choose an option", 0, 9);
 
+            // Known problems get a friendly message; the final catch stops anything unexpected from closing the program.
             try
             {
                 running = HandleChoice(choice);
@@ -434,6 +436,7 @@ public class MenuController
 
     // ---------- Input helpers that need the service ----------
 
+    /// <summary>Asks for a device ID and repeats the question until an unused one is entered.</summary>
     private int ReadUnusedId(int suggestedId)
     {
         while (true)

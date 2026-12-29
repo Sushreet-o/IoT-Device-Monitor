@@ -8,6 +8,7 @@ namespace IoTDeviceMonitor.App.UI;
 /// </summary>
 public static class InputReader
 {
+    /// <summary>Asks for text and repeats the question until something other than blank is typed.</summary>
     public static string ReadRequiredString(string prompt)
     {
         while (true)
@@ -37,6 +38,7 @@ public static class InputReader
                 return defaultValue.Value;
             }
 
+            // TryParse (not Parse) so letters or an empty line give a retry, not a crash.
             if (int.TryParse(input, out int value) && value >= min && value <= max)
             {
                 return value;
@@ -49,6 +51,7 @@ public static class InputReader
         }
     }
 
+    /// <summary>Asks for an IPv4 address and repeats the question until it is valid.</summary>
     public static string ReadIpAddress(string prompt)
     {
         while (true)
@@ -111,6 +114,7 @@ public static class InputReader
         }
     }
 
+    /// <summary>Asks a yes/no question and returns true for y or yes, false for n or no.</summary>
     public static bool ReadYesNo(string prompt)
     {
         while (true)
