@@ -272,3 +272,7 @@
 2026-12-29 07:58:23 [INFO ] Device service started with 18 device(s).
 2026-12-29 07:58:25 [INFO ] Health report generated: 18 device(s), 61.1% online, level Degraded.
 2026-12-29 07:58:50 [INFO ] Application closed normally.
+2026-12-29 08:06:53 [INFO ] Application started.
+2026-12-29 08:06:53 [INFO ] Loaded 18 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-29 08:06:53 [INFO ] Device service started with 18 device(s).
+2026-12-29 08:07:13 [INFO ] Application closed normally.
