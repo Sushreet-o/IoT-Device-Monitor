@@ -8,6 +8,9 @@ namespace IoTDeviceMonitor.App.Services;
 /// </summary>
 public static class HealthReportBuilder
 {
+    /// <summary>Counts devices by status and by type and works out the overall health level.</summary>
+    /// <param name="devices">The devices to report on.</param>
+    /// <param name="statusChangesThisSession">Status changes since startup (from the StatusChangeCounter).</param>
     public static HealthReport Build(IReadOnlyList<Device> devices, int statusChangesThisSession)
     {
         ArgumentNullException.ThrowIfNull(devices);
@@ -64,11 +67,13 @@ public static class HealthReportBuilder
             Level = Classify(devices.Count, availability),
             StatusChangesThisSession = statusChangesThisSession,
             ByType = byType.Values.OrderBy(t => t.TypeLabel).ToList(),
+            // Sorted by status first: Offline comes before Maintenance because of the enum order.
             NeedsAttention = needsAttention.OrderBy(d => d.Status).ThenBy(d => d.Id).ToList(),
             AllDevices = devices.ToList()
         };
     }
 
+    /// <summary>Applies the health scale: 80%+ healthy, 50-79% degraded, below 50% critical.</summary>
     private static HealthLevel Classify(int total, double availabilityPercent)
     {
         if (total == 0) return HealthLevel.NoDevices;

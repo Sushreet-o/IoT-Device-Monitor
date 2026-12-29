@@ -69,6 +69,8 @@ public class TextReportExporter : IReportExporter
         return sb.ToString();
     }
 
+    /// <summary>Saves the formatted report as a UTF-8 text file.</summary>
+    /// <exception cref="DataStorageException">Thrown when the file cannot be written.</exception>
     public void Export(HealthReport report, string filePath)
     {
         ArgumentNullException.ThrowIfNull(report);

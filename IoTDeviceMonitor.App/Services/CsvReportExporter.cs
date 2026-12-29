@@ -11,6 +11,7 @@ public class CsvReportExporter : IReportExporter
     public string Name => "CSV data";
     public string FileExtension => ".csv";
 
+    /// <summary>Builds the CSV text: one header row, then one row per device.</summary>
     public string Format(HealthReport report)
     {
         ArgumentNullException.ThrowIfNull(report);
@@ -36,6 +37,8 @@ public class CsvReportExporter : IReportExporter
         return sb.ToString();
     }
 
+    /// <summary>Saves the CSV file.</summary>
+    /// <exception cref="DataStorageException">Thrown when the file cannot be written.</exception>
     public void Export(HealthReport report, string filePath)
     {
         ArgumentNullException.ThrowIfNull(report);
