@@ -88,7 +88,18 @@ IoTDeviceMonitor.Tests   xUnit unit tests
 
 ## Testing
 
-Unit tests are in the `IoTDeviceMonitor.Tests` project (xUnit). Run them in Visual Studio with **Test → Run All Tests**.
+The `IoTDeviceMonitor.Tests` project (xUnit) contains 56 unit tests, all passing. Run them in Visual Studio with **Test → Run All Tests**.
+
+| Test class | Tests | What it checks |
+|---|---|---|
+| `DeviceTests` | 14 | Validation rules (ID, name, IP, port count), status changes, polymorphic labels |
+| `SearchAlgorithmTests` | 7 | Binary and linear search, text search, status filter, comparison counts |
+| `SortAlgorithmTests` | 5 | Insertion sort by ID and IP, original list unchanged, matches the built-in sort |
+| `DeviceServiceTests` | 13 | Duplicates rejected, sorted storage, observer notifications, faulty observer handled |
+| `HealthReportBuilderTests` | 11 | Counts, health thresholds, attention list, text and CSV output |
+| `JsonDeviceRepositoryTests` | 6 | Save and load round trip, missing and empty files, damaged-file backup, atomic save |
+
+The tests use in-memory stand-ins for the repository and logger, and a temporary folder for file tests, so they never touch the real `Data` folder.
 
 ## Project management
 
