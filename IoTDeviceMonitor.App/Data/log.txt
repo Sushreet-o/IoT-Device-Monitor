@@ -281,3 +281,27 @@
 2026-12-29 19:54:50 [INFO ] Device service started with 18 device(s).
 2026-12-29 19:54:53 [INFO ] Health report generated: 18 device(s), 61.1% online, level Degraded.
 2026-12-29 19:55:09 [INFO ] Application closed normally.
+2026-12-31 22:41:16 [INFO ] Application started.
+2026-12-31 22:41:16 [INFO ] Loaded 18 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2026-12-31 22:41:16 [INFO ] Device service started with 18 device(s).
+2026-12-31 22:41:18 [INFO ] Health report generated: 18 device(s), 61.1% online, level Degraded.
+2026-12-31 22:42:07 [INFO ] Application closed normally.
+2027-01-01 09:26:45 [INFO ] Application started.
+2027-01-01 09:26:45 [INFO ] Loaded 18 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2027-01-01 09:26:45 [INFO ] Device service started with 18 device(s).
+2027-01-01 09:26:48 [INFO ] Health report generated: 18 device(s), 61.1% online, level Degraded.
+2027-01-01 09:28:05 [INFO ] Application closed normally.
+2027-01-01 09:28:20 [INFO ] Application started.
+2027-01-01 09:28:21 [INFO ] Loaded 18 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2027-01-01 09:28:21 [INFO ] Device service started with 18 device(s).
+2027-01-01 09:28:22 [INFO ] Health report generated: 18 device(s), 61.1% online, level Degraded.
+2027-01-01 09:39:24 [INFO ] Application started.
+2027-01-01 09:39:24 [INFO ] Loaded 18 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2027-01-01 09:39:24 [INFO ] Device service started with 18 device(s).
+2027-01-01 09:39:29 [INFO ] Health report generated: 18 device(s), 61.1% online, level Degraded.
+2027-01-01 09:40:16 [INFO ] Application closed normally.
+2027-01-01 09:44:17 [INFO ] Application started.
+2027-01-01 09:44:18 [INFO ] Loaded 18 device(s) from 'C:\Projects\IoTDeviceMonitor\IoTDeviceMonitor.App\Data\devices.json'.
+2027-01-01 09:44:18 [INFO ] Device service started with 18 device(s).
+2027-01-01 09:44:20 [INFO ] Health report generated: 18 device(s), 61.1% online, level Degraded.
+2027-01-01 09:44:37 [INFO ] Application closed normally.

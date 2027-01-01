@@ -56,6 +56,7 @@ public class TextReportExporter : IReportExporter
         {
             foreach (Device device in report.NeedsAttention)
             {
+                // The ID text is padded to a fixed width so one- and two-digit IDs line up.
                 string idText = $"[{device.Id}]";
                 sb.AppendLine($"{idText,-5} {device.GetTypeLabel(),-7} {device.Name,-18} {device.IpAddress,-15} {device.Status,-12} since {ReportFormatting.Stamp(device.LastUpdated)}");
             }
